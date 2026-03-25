@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0ea5e9;
+  --color-brand-d: #0284c7;
+  --color-brand-l: #e0f2fe;
+  --color-surface: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-muted: #94a3b8;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-enter { animation: cardIn 0.3s ease both; }
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.pulse { animation: pulse-dot 2s infinite; }
+
+.feed-card { transition: box-shadow 0.2s, transform 0.2s; }
+.feed-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,.08); transform: translateY(-2px); }
+
+.cal-day { min-height: 48px; transition: background 0.15s; }
+.cal-day:hover { background: #f1f5f9; }
+.cal-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+
+.freq-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 20px; padding: 3px 12px; font-size: .75rem;
+  color: #475569; cursor: pointer; transition: background 0.15s;
+  font-weight: 600;
+}
+.freq-chip:hover { background: #e0f2fe; color: #0ea5e9; border-color: #bae6fd; }
+.freq-chip.selected { background: #0ea5e9; color: #fff; border-color: #0ea5e9; }
+
+.toggle-btn { transition: background 0.2s; }
+
+/* Freq badge colors */
+.freq-15  { background: #fef3c7; color: #92400e; }
+.freq-30  { background: #d1fae5; color: #065f46; }
+.freq-60  { background: #dbeafe; color: #1e40af; }
+.freq-120 { background: #ede9fe; color: #4c1d95; }
+.freq-360 { background: #fee2e2; color: #991b1b; }
+.freq-720 { background: #fce7f3; color: #831843; }
+.freq-1440 { background: #f3f4f6; color: #374151; }
